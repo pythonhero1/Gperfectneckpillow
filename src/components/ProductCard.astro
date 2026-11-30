@@ -1,0 +1,6 @@
+---
+interface Props { name:string; price:string; image:string; description:string; href:string; badge?:string; }
+const {name,price,image,description,href,badge}=Astro.props;
+---
+<article class="product card"><div class="product-image">{badge&&<span class="pill">{badge}</span>}<img src={image} alt={name} width="640" height="520" loading="lazy"/></div><div class="product-copy"><div class="product-top"><h3>{name}</h3><strong>{price}</strong></div><p>{description}</p><a class="button secondary" href={href}>View in original store</a></div></article>
+<style>.product{display:flex;flex-direction:column}.product-image{position:relative;background:#edf3ef;overflow:hidden}.product-image img{aspect-ratio:4/3;object-fit:cover;transition:transform .35s ease}.product:hover img{transform:scale(1.025)}.product-image .pill{position:absolute;z-index:1;left:1rem;top:1rem}.product-copy{display:flex;flex:1;flex-direction:column;gap:1rem;padding:1.25rem}.product-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.product-top strong{color:var(--coral);font-size:1.1rem;white-space:nowrap}.product-copy p{color:var(--muted);font-size:.94rem}.product-copy .button{margin-top:auto}</style>
