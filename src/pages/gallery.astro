@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+const images=[['/images/hero.jpg','Firm Original G Perfect Neck Pillow in black'],['/images/black.jpg','Black pillowcase option'],['/images/off-white.jpg','Off-white pillowcase option'],['/images/navy.jpg','Navy pillowcase option'],['/images/lifestyle.jpg','G Perfect Neck Pillow for comfortable rest'],['/images/holiday.jpg','Seasonal Holiday Cheer pillowcase option']];
+---
+<Layout title="Product Gallery | G Perfect Neck Pillow" description="View G Perfect Neck Pillow colors, product details and comfort options for sleep, rest and travel.">
+<section class="page-hero"><div class="narrow"><span class="eyebrow">Product gallery</span><h1>Compact comfort, at home wherever you are.</h1><p class="lead">Explore the signature pillow shape, available cases and ways customers bring familiar support into everyday rest.</p></div></section>
+<section class="section"><div class="container gallery">{images.map(([src,alt],i)=><figure class:list={['card',`item-${i+1}`]}><img src={src} alt={alt} width="800" height="700" loading={i>1?'lazy':'eager'}/><figcaption>{alt}</figcaption></figure>)}</div></section>
+</Layout>
+<style>.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.gallery figure{margin:0}.gallery img{aspect-ratio:1/1;object-fit:cover}.gallery figcaption{padding:.8rem 1rem;color:var(--muted);font-size:.86rem}.gallery .item-1{grid-column:span 2}.gallery .item-1 img{aspect-ratio:2/1}.gallery .item-6{grid-column:span 2}.gallery .item-6 img{aspect-ratio:2/1}@media(max-width:700px){.gallery{grid-template-columns:1fr 1fr}.gallery .item-1,.gallery .item-6{grid-column:1/-1}}@media(max-width:450px){.gallery{grid-template-columns:1fr}.gallery .item-1,.gallery .item-6{grid-column:auto}.gallery .item-1 img,.gallery .item-6 img{aspect-ratio:1/1}}</style>
