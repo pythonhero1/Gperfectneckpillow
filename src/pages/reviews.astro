@@ -1,0 +1,23 @@
+---
+import Layout from '../components/Layout.astro'; import Testimonial from '../components/Testimonial.astro';
+const reviews=[
+['Megan','Michigan','I love my G Perfect Neck Pillow! I use the Firm Original every night. I ordered three additional neck pillows as gifts and heard rave reviews from my loved ones.'],
+['Renee','', 'It provides the perfect balance and support for my neck. I recommend this product to anyone who needs extra neck support comfort.'],
+['Doug','', 'I have been sleeping with the Firm Original since Fall 2019 and definitely find it hard to sleep without. A true quality product and craftsmanship that lasts.'],
+['Deb','', 'The neck pillow is a slice of heaven! It provides just enough support for my neck.'],
+['Elliott','', 'The G Perfect Neck Pillow made my wife who has MS smile. So comforting for her.'],
+['Lisa','', 'The neck pillow has really helped my neck pain. The quality is great. Sharing with others for sure.'],
+['Ronda','', 'I usually sleep on my side and I love the support it gives my neck, but I also use it for my stomach and lower back pain.'],
+['Karen','', 'I love the neck pillow. It is very comfortable! I even used it after my surgery.'],
+['Dave','', 'The neck pillow provides great support for my neck. I sleep comfortably throughout the night.'],
+['Melissa','', 'The neck pillow is wonderful. My daughter wanted one too. I will be buying more for family and friends.'],
+['Eileen','', 'The neck pillow is awesome. I even take it with me on my work trips and sleep better at hotels.'],
+['Lindsay','', 'It is hard to find a comfortable neck pillow. This one is super comfortable and great. I love it and use it every day!']
+];
+---
+<Layout title="Customer Reviews | G Perfect Neck Pillow" description="Read customer experiences with G Perfect Neck Pillow for sleep, everyday rest, travel and gifting.">
+<section class="page-hero"><div class="narrow"><span class="eyebrow">Customer experiences</span><h1>Comfort that becomes part of the routine.</h1><p class="lead">From nightly sleep to hotel stays, these comments are publicly displayed on the current G Perfect Neck Pillow website.</p></div></section>
+<section class="section"><div class="container review-grid">{reviews.map(([name,location,quote])=><Testimonial name={name} location={location||undefined} quote={quote}/>)}</div></section>
+<section class="section soft-section"><div class="narrow center-block"><span class="eyebrow">Have a question first?</span><h2>Let the team help you choose.</h2><p class="lead">Call or email G Perfect Neck Pillow for product guidance, order support or return questions.</p><div class="button-row"><a class="button" href="tel:+18889984767">Call 888-998-4767</a><a class="button secondary" href="mailto:g@gperfectneckpillow.com">Email customer care</a></div></div></section>
+</Layout>
+<style>.review-grid{columns:3 280px;column-gap:1.25rem}.review-grid :global(.testimonial){break-inside:avoid;margin:0 0 1.25rem}.center-block{text-align:center}.center-block .lead{margin:1rem auto}.center-block .button-row{justify-content:center;margin-top:1.5rem}</style>
