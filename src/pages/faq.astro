@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+const faqs=[
+['What are the benefits of using a G Perfect Neck Pillow?','The design provides focused neck support for more comfortable sleep and rest, travel comfort and versatile support for other body aches. It is designed to complement your favorite bed pillow.'],
+['What is the difference between Firm Original and Soft Comfort?','Firm Original is firm but not hard and has a cool-feeling fill of premium USA gel shredded memory foam and natural cotton. Soft Comfort provides lighter, warmer-feeling support using soft cluster fiber, cotton and memory foam pieces.'],
+['What size is the pillow?','Every G Perfect Neck Pillow is 20 inches long, 7 inches wide and 5 inches high—a compact size for home and travel.'],
+['What comes with my pillow?','Every neck pillow includes a soft pillowcase, a washable zippered pillow protector and a protective bag.'],
+['Can I return it if the comfort is not right for me?','Yes. The original store offers a 60-day satisfaction guarantee with replacement or full refund. Contact g@gperfectneckpillow.com or call 888-998-4767 for help.'],
+['How is it different from a U-shaped travel pillow?','Its shape resembles a miniature bed pillow rather than a U-shaped travel pillow. Place it wherever support is needed most while sleeping, resting or traveling.'],
+['How quickly will my order ship?','Orders are processed and shipped by USPS Priority Mail within 1 to 2 days. The free-shipping offer excludes international orders.'],
+['How should the pillowcase and protector be cleaned?','The pillow protector and pillowcase can be delicately washed and dried on low heat. The pillow itself is not recommended to be washed.']
+];
+---
+<Layout title="Frequently Asked Questions | G Perfect Neck Pillow" description="Answers about G Perfect Neck Pillow comfort levels, sizing, materials, care, shipping and the 60-day satisfaction guarantee.">
+<section class="page-hero"><div class="narrow"><span class="eyebrow">Helpful answers</span><h1>Everything you need to choose with confidence.</h1><p class="lead">Compare comfort levels, learn what is included and understand shipping, care and returns before visiting the original store.</p></div></section>
+<section class="section"><div class="narrow faq-list">{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+<section class="section-sm soft-section"><div class="narrow question"><div><h2>Still deciding?</h2><p>Customer care can help with product, shipping and order questions.</p></div><a class="button" href="/contact/">Contact the team</a></div></section>
+</Layout>
+<style>.question{display:flex;align-items:center;justify-content:space-between;gap:2rem}.question h2{font-size:2rem}.question p{color:var(--muted);margin-top:.4rem}@media(max-width:600px){.question{align-items:flex-start;flex-direction:column}}</style>
