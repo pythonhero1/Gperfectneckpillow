@@ -1,0 +1,6 @@
+---
+interface Props { quote:string; name:string; location?:string; }
+const {quote,name,location}=Astro.props;
+---
+<figure class="testimonial card"><div class="stars" aria-label="Customer testimonial">★★★★★</div><blockquote>“{quote}”</blockquote><figcaption>{name}{location?`, ${location}`:''}</figcaption></figure>
+<style>.testimonial{padding:1.5rem;display:flex;flex-direction:column;gap:1rem}.stars{color:var(--gold);letter-spacing:.12em}.testimonial blockquote{margin:0;color:var(--ink);font-family:Georgia,serif;font-size:1.2rem;line-height:1.5}.testimonial figcaption{color:var(--muted);font-size:.86rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}</style>
