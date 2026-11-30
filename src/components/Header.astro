@@ -1,0 +1,18 @@
+---
+const path = Astro.url.pathname;
+const links = [['Shop','/shop/'],['Our Story','/about/'],['Reviews','/reviews/'],['FAQ','/faq/'],['Contact','/contact/']];
+---
+<div class="notice">Private redesign preview prepared for G Perfect Neck Pillow. This is an independent design concept and not the current official website.</div>
+<div class="trustbar"><div class="container"><span>Free U.S. Priority Shipping</span><span>60-Day Satisfaction Guarantee</span><a href="tel:+18889984767">Call 888-998-4767</a></div></div>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="/" aria-label="G Perfect Neck Pillow home"><img src="/images/logo.jpeg" alt="G Perfect Neck Pillow" width="178" height="92" /></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Open menu</span><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Primary navigation">{links.map(([label,href]) => <a href={href} aria-current={path===href?'page':undefined}>{label}</a>)}<a class="button" href="https://www.gperfectneckpillow.com/shop">Shop original store</a></nav>
+</div></header>
+<script>
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#site-nav');toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('open',!open)});
+</script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.trustbar{background:var(--sage);color:var(--ink);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.trustbar .container{display:flex;justify-content:center;gap:2.5rem;padding:.55rem 0}.site-header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.header-inner{min-height:5.2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}.brand img{width:132px;height:58px;object-fit:contain}nav{display:flex;align-items:center;gap:1.35rem}nav>a:not(.button){font-size:.9rem;font-weight:800}nav>a[aria-current="page"]{color:var(--coral)}nav .button{min-height:2.7rem;padding:.55rem 1rem;font-size:.86rem}.menu-toggle{display:none;border:0;background:transparent;padding:.5rem}.menu-toggle span:not(.sr-only){display:block;width:25px;height:2px;margin:5px;background:var(--ink)}
+@media(max-width:850px){.trustbar .container{justify-content:flex-start;overflow:auto;white-space:nowrap}.menu-toggle{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;padding:1.25rem 1rem 1.5rem;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:.5rem}.header-inner{min-height:4.5rem}.brand img{width:110px;height:50px}}
+</style>
